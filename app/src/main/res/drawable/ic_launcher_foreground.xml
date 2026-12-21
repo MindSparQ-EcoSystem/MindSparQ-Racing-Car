@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Alpine twin peaks silhouette -->
+    <path
+        android:fillColor="#F8FAFC"
+        android:pathData="M24,69 L45,32 L57,52 L67,38 L84,69 L72,69 L66,54 L57,66 L45,46 L35,69 Z" />
+    <!-- Snow cap accent -->
+    <path
+        android:fillColor="#38BDF8"
+        android:pathData="M45,32 L51,42 L45,39 L39,42 Z" />
+    <!-- Blazing apex racing road ribbon -->
+    <path
+        android:fillColor="#FF4D1A"
+        android:pathData="M31,75 C42,67 52,64 77,63 L73,70 C54,71 45,74 37,81 Z" />
+    <!-- Speed chevron -->
+    <path
+        android:fillColor="#FFB020"
+        android:pathData="M56,75 L76,72 L72,78 L52,80 Z" />
+</vector>

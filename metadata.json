@@ -1,0 +1,6 @@
+{
+  "name": "MindSparQ Racing",
+  "description": "3D open-road mountain racing simulator featuring a continuous 24 km 6-stage alpine-to-coast route, three original sports cars, fixed-timestep physics, AI rivals, time trial ghosts, dynamic weather, garage customization, and synthesized engine audio.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

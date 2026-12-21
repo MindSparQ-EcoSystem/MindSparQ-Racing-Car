@@ -1,0 +1,1542 @@
+Worked for 28s
+
+### Complete 3D Racing Game Development Blueprint
+
+### Project: MindSparQ Mountain Racing 3D
+
+Your reference game, Strada Passo Sera, is a browser-based 3D mountain racing simulator.
+
+My recommendation is to build a new game that reproduces its core gameplay, visual quality, driving experience, physics, and feature set, while using original car designs, environments, branding, and code rather than copying proprietary assets or source code.
+
+Reference: [Play Strada Passo Sera](https://stradapassosera.com/?utm_source=chatgpt.com).
+
+### 1\. Complete reference-game analysis
+
+![Tracks - Alpine pass (Stelvio) | OverTake.gg](https://images.openai.com/static-rsc-4/e_dsXqLxebmdiAcnyFKDdyg93o69JSv5JK6BeTzpLibCVR2FdkhU02PURYH-dadwMTgZdyRBJ9aNncBuAZXEJRxi-1opvAHtR44IdMbJqkz42o_D0N1zCsyWvDizSGIJp-qQDgwgXQlfp7cIKwArX9rioYmUCY7cNir2xieYFWtQ3NtHHGzDQjcdy16Kf5uq?purpose=fullsize)
+
+![AI Game UI Generator for Polished HUDs | BudgetPixel AI](https://images.openai.com/static-rsc-4/xnHrAcBXGrRsIAeYcrKbyvsQ98Dr0Tuo3bGklt6EsgO_vWRb4ydmjxtDjkYfvoE06aYPoCaB8VzT-yuHelk7TF6CCEO9WDlNOoXhzWDKI75sKDfWDL8_-sY8l4VAJ6_ZbOHmkOMC5jUu3f6MDtHPONVmZrgfh8dYGR6EbsHF92cpQojiD0iFi5CO8mzfUqID?purpose=fullsize)
+
+![Proakd - Coste Road(Sp 237) Track Realistic Traffic Simulation Mod | Patreon](https://images.openai.com/static-rsc-4/9td3ZcqVM6ocnsKMUOL7uVdX89ZtWdaXny5zFEldaQz9sGdvGoPrim5WHdHvRd1LDe8panqyTj4w14rCjLyG1ZJh3RTenxMzP5yaRm_SSgPSYfVxBZ9a0wYF2nk3holGT3mBb5iyIzwqi3nxsNFYspm3KupDeh6P0gFAQ7y_f3s40mU236aP-3XsrKUbBkkQ?purpose=fullsize)
+
+The reference has several important characteristics:
+
+| Feature             | Reference implementation                                  |
+| ------------------- | --------------------------------------------------------- |
+| Game type           | 3D realistic driving simulator                            |
+| Platform            | Browser / WebGL                                           |
+| Road length         | 24 km continuous route                                    |
+| Route sections      | 6 connected stages                                        |
+| Vehicles            | 3 sports cars                                             |
+| Game modes          | Free Drive, Time Trial, Road Race                         |
+| Opponents           | 5 AI rivals                                               |
+| Input               | Keyboard and gamepad                                      |
+| Cameras             | Chase, hood, bumper, cockpit                              |
+| Environment         | Mountains, forests, tunnels, villages, coast              |
+| Physics             | Vehicle handling, collisions, braking and weight transfer |
+| Additional features | Ghost racing, garage, photo mode                          |
+
+These features are documented on the reference game's information page. Play Free 3D Mountain Driving Game +1
+
+### What makes this game special?
+
+A. Environment and world design
+
+![MBWR Alps | BeamNG](https://images.openai.com/static-rsc-4/jnEXk8KFjEvSoHtx32gwahcPNTTgLyuYMck8Io2eMrIJhlf4WwgFc6UGNxfVrVOmS7Cneid-AZ52h0L29wLiZ_C4Lb0pNJAl9Sy4ro5zhWR55mqPW7FPapvSgFZHugRIiIiKSQaZQiROPAGGR4FmRom1TsLGAEHP3g_n0t1sowguvo8q9l0-YgQmpWuh1Gm_?purpose=fullsize)
+
+![RaceRoom Hillclimb - RACEROOM RACING EXPERIENCE - atwiki（アットウィキ）](https://images.openai.com/static-rsc-4/u4XJZ-PunIqlq5lNexbc703ypLQK1MxgDNTYGWOvfinc7QqfORI1XVnyTj4Xqdpu0i79OaOwuW2_JpZqnx4RqT-MyP_1HtUUtdlq_8kWVDJeei5JRnQTaoxYzIHAwba2OaYpmVrH82EWjKzoc5OPlGuHfUzqxwiq0O-CXLXESc2zxTK3lhuWKCec3oHGlCcG?purpose=fullsize)
+
+![Phoenix Peaks Demo | BeamNG](https://images.openai.com/static-rsc-4/iHsKrIMmWrClWXoA7iGQQxQyhfNeQOddB9wtU9H2iZn6h082JcoGq8D266xWfEdqXh9ExKqZ6Pn0eG8QBkYNdEF4CET5_SwFjV8ZFlnKDgmeEW6FQ7tHtI4Nm-B4WBi-SN6wOJe6dpvYrLSYpCu3P5OnWcCumBZbTittc__bZKrLmM7-pn1I9ZSIESHUNmFR?purpose=fullsize)
+
+![No. 1 rally CA- Rallye Antibes May 15-18, 2025](https://images.openai.com/static-rsc-4/_DOIOiscvTD-kZk9ZsGFAhw6Y8FMeI7y3AzNLfkYEcQh1aYCeeHM5p31RZrrre5joKxqdbTnPw1uWi5X7iXXza_Q5g6jPT6wc7huV7WvZ8bbLz5waYCnnmL7KRIZok0i2CS8VwN5_1WoX7CBQUUOkpVr2vMAzCQ5qkn9VFa5E3LCs0X9lYCCPtpyBqWz1B5f?purpose=fullsize)
+
+![Lake Louise 2.07 Crowsnest Reverse - Track Detail - Assetto Corsa Database](https://images.openai.com/static-rsc-4/w7ESk3609jD7uLoJvSU5b0NtFn498HFyYX_QgTM3v9hQA8yi_ZWWdckrKyv6jcWGtFYz5GkIrDV7FWvktAPeGwP_5-z9cz3XubLk9wAdi88IYRE6h3TFAa8_3D_lUYXU_XQ3IubvYzou-YKuPvx8BY05jIWcNQQoRac_3TjI34OJEAx84hf7__nGzikmaa-C?purpose=fullsize)
+
+![Pagani Huayra Roadster stars in new mobile racing game — New Car Net](https://images.openai.com/static-rsc-4/Pq0Z-k3UP5xUIXSmB7EpvHLUuVscP8RDdU6po7LtqmZZF6nCYYZfjx-jft-v2qCMCif9GDyHK9KrOJMtpq5dU0cZIxV_zf54KONbaaOunhW6PEOJ0SGS8NFHwQS9blTsukE6QtiEjckbv5lEWlmEuPJ5fF3Vft7QjKM6kdXfsGb2bQvjyrQeROePBqVnU20K?purpose=fullsize)
+
+![Kami Road v1.0 - Assetto Corsa](https://images.openai.com/static-rsc-4/HQMd-vB5qUjdUTIx7A_JyUav71mTig1NSRgwznzZjHel4wDQHCbWWOb-A1bP2__ACLyaUOWWmW81uq7qgBwQKWRlVzxmtGyWYv7RvhymTGfhwTdgWnQzh2ZG3DYo2Ehs90W8nXkTyXSdn1gbhX1n7TKgvouw2IEpW8IDjas5TJnkW6PgtVz2oN9hJPyPPaIV?purpose=fullsize)
+
+![Tracks by SuperStage – Assetto Corsa Rally Central](https://images.openai.com/static-rsc-4/lryCpSlNIudwDgm7U59MaaWfiE07-G_vI32q-_BZ0hm9ktQ55C3YsaeT8_qWVdVJ22pz5viwV1u7JOvsU9i_BasLWVYihIlrkcBY-SdenNefdaEhftOqEwMYIR7-CUAoyXtq19V9-KaiVd9gPxs_DvcYup9U0T5wJsODfTibb9sg2iC9lUJSVJzrfiWK1zuQ?purpose=fullsize)
+
+![Карта Lake Farsoe (Beamng) v1.11 » Моды для игр про автомобили от GTMods.ru](https://images.openai.com/static-rsc-4/s27YGY_5Hij_FnTCLcF-2ehg3AvoFHIYXzLNMjvkWBwYHj6HuLBysulcmJh40A3pPssO-vvI_HxZlokvpFC6Ak-k1J8CZiJR_gYIVkMcBcqxCwn80Uo4eL_BD15uGR9h0FG5zVZUwpeRAJwAM7Qa1TRK2eU-giF-6gZIsfJ-q7T3Q21opj5HK2U1UAYfZr7Q?purpose=fullsize)
+
+![Transfagarasan Traffic AI | OverTake.gg](https://images.openai.com/static-rsc-4/GXbxLvo6yzhqLcoLiigWq37267lY1Du5kvLWNi3q8KTiyn3EUxWvPgpDLnL3aodPgnSj-_IA8EqnnyKMSaKpHYmyp0hr4ioW1E5QnwiWM8NXh1KK6O2uHIfHJRaTuoPdVrkIPE3NyB1Q40w-6BHUyCN8O2lHCueOxbEbJtoKlog4JJUDG9DAvG5Ui68YfO9H?purpose=fullsize)
+
+![Download Tropical Drift mod for Assetto Corsa](https://images.openai.com/static-rsc-4/Pvt75d0HjqPbrjd027cR9sy8hKLp8ar_8_RG3jFEYYngfErNf9U8L4wiBigZqBvJMOJdjhvv4Vi5n0iQ-HMcPpvekhJP_pnEkt7EUY373LfCD4mOGnU3jehmA9biXyWgVXIYMVP1O6hp2IQmS51U7SHd0Vd9US-yt-XJ6iIfX9LPtdhqm6S1gUxTKXhfqIug?purpose=fullsize)
+
+![Mountain - Environment Set | Fab](https://images.openai.com/static-rsc-4/2arwJGjXlklP0Z1aUc0pxjf9892nq8dNoeqzIEK4uZo-Ye093_76f_yieEGYkjifqVhqVxuRMWkMlXNkAhKtu2ShUADEYWZvQ0ImjgdICWd1b097Sq7D5IynoQ9d_AUo9W0QF3Ees5RIzUHc5CAVTJTTrOjG_ocX6FZkThwA2peGZviSI6rbwt9bC46P3Dz_?purpose=fullsize)
+
+![Asphalt Nitro 2 có gì thú vị? "Giải mã" tựa game đua xe đỉnh cao](https://images.openai.com/static-rsc-4/uQNBWBeJspoWC1VBhSOsx1tF90Ye3a-ogEhOV4GjseMI_6Rdg8A2uAEU1Gp04no-AXwx2TwutXo8AdvOqHpEP7MojVYq1Kck3VLcNPzAxZ96QXyXLjZdqZQE-2lMTR-GOI4tZn20rErTE-JfBldvF5e3lWYUmOs9Bc8EG67-6f7NmdLpAnNwH2sRWmx9oRpN?purpose=fullsize)
+
+![Lake Farsoe - BeamNG.drive Search - ModLand.net](https://images.openai.com/static-rsc-4/N_Q5xzL0XbELqam5x3Z1sh5nLfMXHzwED6QqQBTGXBP8UKkvHwgIsHYnGxPLJkaH0gzmIueIsUtLcw3kSvufoErWTP9PJozm1H1QxFqBdsPsplKA9doRPQD-UQvDhKmgajXSiZC96zuHHnd8v0bNChQ4TPrK_hnMJJW0ciVBCftOQuuHE7jHGsIH1kfdcU8u?purpose=fullsize)
+
+![Coast Landscape Racing Track](https://images.openai.com/static-rsc-4/41AbwmQnp-Qex3hm0gNx-1Fc0eu6GkkpOZ50TEM2-mNvPIwicNNnYU5iA5iWYMkHrhbhsPo7OosFfayGbyl1l-H9s8P5G71uoAx4yhVvFEKmiLYX2I9iLndg1JKnR18QcFu9G3bj226ah9vzaeFbfSh9ND2DsnpLkRlUq7mNvfFDxZ-SmEvk-px9A69E-EuM?purpose=fullsize)
+
+![ats: Project West - Yosemite National Park v 1.3.2 + Addon Vegas + US 50 & CA 99 Maps Mod für American Truck Simulator](https://images.openai.com/static-rsc-4/rhdgtHn7OGHyFxUzeC9IzEiNtq1CLDpXhN4-zS6ELjC81pwhUBPfLLUdkDbBataW6Y4H4Y4GeVPmxUJEPKzvMwesflHFqsVks1CoYfgFT7WOXnUKhHVMyl2gu7k3XrrNcM-NslNywgp7Vwwy1SpT1y3rQb_Z433EPPgrtYXfPpozp7n3fGbBiF6l9guhSfVu?purpose=fullsize)
+
+The game is not simply a racing track. It creates a continuous driving experience:
+
+* Alpine lake and mountain starting point.
+
+* Forest roads and winding corners.
+
+* Stone bridges and mountain tunnels.
+
+* Hillside villages and narrow roads.
+
+* Steep mountain hairpins.
+
+* Coastal cliffs and lighthouse finish.
+
+B. Vehicle experience
+
+![3D model Realistic Car HD 06 VR / AR / low-poly | CGTrader](https://images.openai.com/static-rsc-4/L8QLNGMLFIuQvpnIYiINMJKSxm4hhUeDWgj8uD_9rQBBN-Uey_OmEcm0wD_9KI4HznPLK243VsUbyMp46oQie3arbhkaYICPrOWlZITfhDKKiRfjTXg65eH4nxzWdwSJSTnJDhxSLMQgkJIVpVixgePOeLlLgAzo1QjFaECjZ2wX86SQJGjRjYyA09sg7QS1?purpose=fullsize)
+
+![3D 2023 Porsche 911 GT3 RS - TurboSquid 2053693](https://images.openai.com/static-rsc-4/OEec9O-gbKqS9iYLbSS8URj4uLocF9LIHMyd-kwq1r1PePfSHBMevTK979rnhjVGT_p7VkZcKiVrUje5x3Qw4SiWWYCa1BTYUnQ4tWm0JqQ9kL8ZdUQNfNnWUGuOBDBtKBkUKgd4Aq5oUDz5Wi4h7Cmxtptgv1tv-vbLwwo4Y3JD8hUXyf8nkKGxxPB5yWpl?purpose=fullsize)
+
+![Does Gran Turismo 7 have damage?](https://images.openai.com/static-rsc-4/zI55wgofmaf8_V6oEXVS7phnbF4KMwjZjIHJkif7S1DA1weLJVFJh2sMTkuyfcx4GaxsffrANudOeoKS1Oe7QWcBnxIAJjTFxMoFn5UmmS5rY5g0w15t3Wsy1IPhXXtttTLHgivVJCOGhT-fYiAUCd3bUdBiiahSks6MU1r_yRzIBswms8UfbztvX0kQrP9Y?purpose=fullsize)
+
+![Unbranded High Poly German Sportcar Game Ready - Payhip](https://images.openai.com/static-rsc-4/A752dwQAPN17hvQwkwRUsQoZXyGinfy2P7kWVJmy_A-CiQfsjcWZtMsI7LQPK-GKb35j_5x586yTn5T8getpvPhDYMw7UGJqELBCIntWoPEWok_rPpWXiZh_urQWROJCrCtwKL-V9F6C2cAoMDSxVVRD0GICEtGBLUIJUv2TzRNQGVHxszpbwba2R_tg6Bil?purpose=fullsize)
+
+![McLaren 540C :: Behance](https://images.openai.com/static-rsc-4/QgYZ7mXXDh60fzLqYfAOShX1HVJJOlH2No85DMX1p1noooI1tFAzuMQ1GwKXvJZ6HGXX1Dy9CjZtD068cVwyUUy2whGs3aHOjHMA8yHPNtRa6ud3rAE9hyv8gYQslXkOHXoI3bxvajX4Rn-xwXhQaSnXEpb5l75JFSkhVRvBgf0McbvqZrbrt2uOKkWPnTYH?purpose=fullsize)
+
+![Crash Test Simulator 3d: Realistic Car Destruction | Playgama](https://images.openai.com/static-rsc-4/Wu0ONWDOYICo8gILuz_51ZcEDlNNIBYEfHBMAcZBJ1leFH3Ff1bOQsJx3tF7Sq5dE2zXpmEvBOnti89jU6tK-VhaVENBxGofVlus0TC5lGf1_CT0887nRksyO76AFu40eBoV_ijDE52GSxCHOmfLDdbvPTxtTTTFWsvbHSdFuSxFVZfo3-oIfE4RjFCWNTbo?purpose=fullsize)
+
+![Italian Supercar | Fab](https://images.openai.com/static-rsc-4/-FUkfBlvkKQKPgOCstkBUhXIGEWQPAJM43h4KLoWPotT8dDmJgFnsQH5IrtzfT3lJWB0Py7GNd1FrQHz4bISfGEDOqsdjIuZHFnDEg9ZaeX1nv9DymzWMjpvRMGkPU2FLt4roScA0X3RG2KhjtvOiWIfvCh-WvekKkU5NCiMrdkirioS975PPb0e5W9EzCoe?purpose=fullsize)
+
+![3D model Realistic Car HD 06 VR / AR / low-poly | CGTrader](https://images.openai.com/static-rsc-4/ymBOANhgHZWI-fToaCmh5lgYhANZMVrMV6En3hnhnhvNjtLq_vPufcTVLothpYYQxe_43QVZDqnC32QIsecv9OAr2Gw2Fc_MzgwZ1jGeJSx3gNeyyVuvLuui3VRUV59jcnXacQcdD0Shp6-QJI8I1bhua-3kGIe_1_cawKx7xBuCj5MBih91skO9a6nqpnmp?purpose=fullsize)
+
+![Body Scratch as Simulation Damage? - FM 2023 Discussion - Official Forza Community Forums](https://images.openai.com/static-rsc-4/4hilaCh0My4ZcBl46xIG7Yt1NKSWplbfNVED9zQbGvrdoIZpQ0KEAMcWmFsqQDWJvodfV8P_3Pkf_IahtGt16IbgbRmoxUzqVwuuDepxCXvx2YHuVPRJru-uuT9b32KrUE7LTuMkgeGEUZUxYy8go_7OvRhqzrgdU9fKzK228wbngZfKzJQi09-PJRWRLvqy?purpose=fullsize)
+
+![Mercedes Amg GT - 3D model by Microvolnovka \[e143050\] - Sketchfab](https://images.openai.com/static-rsc-4/70AC0gz-Jo3WMt0UpLPec7vTlRaJEvw9jysM3EtwTibHYlTvpb3OHFG6zBkooqOcPTCf8q9ltYQ3CnLDa_RMpqY9Zuky-2jMm1I112xCSKe557DEU5g2z_plewyc3_8yCX6WpJWc_H_BYaW27WTKN076iTcEUdc4E05xs6YxYUfsLu53oRKmYAT6Nz249jSy?purpose=fullsize)
+
+![Audi R8 Spyder 2021 Cr - 3D Model by podshyvalov](https://images.openai.com/static-rsc-4/R40A1dB_hg506NpyzqD-ASD6Ye8igX7KSVRxW4ojwdp0_vKlh8X5ggodk0wTNwZTy3Y6cbj-x1J4PyPCu_wUTi15O0XDGx13UDuqsMhxmJ46zaoREzKLGqpqE29epW69455iaKyZ52TrEy7CWCQ88hkpMn1onR4kYUjonJR1oJcOB8iMf3juZ0geUKDEdHgu?purpose=fullsize)
+
+Important characteristics:
+
+* Realistic vehicle proportions.
+
+* Detailed bodywork and glass.
+
+* Visible wheels and suspension movement.
+
+* Engine sound corresponding to acceleration.
+
+* Different handling for each vehicle.
+
+* Collision damage and recovery.
+
+* Multiple camera perspectives.
+
+C. Driving experience
+
+The reference includes:
+
+* Acceleration and braking.
+
+* Reverse driving.
+
+* Steering and handbrake.
+
+* Manual gear shifting.
+
+* Vehicle weight transfer.
+
+* Tire grip and road friction.
+
+* Collision response.
+
+* AI competitors.
+
+* Time-based performance.
+
+D. Interface
+
+![Gran Turismo™ 7 Online-Handbuch - gran-turismo.com](https://images.openai.com/static-rsc-4/88m33I67sXcUmtt7uP-VKi2SwxM1gyIW4aOj6JCh3EfxIY6opQK61pdEhbMBkSv5Vb4BOJzQa5drt8i5rKw3WzPlZWOhkkRvXthRnH_ZPPMSDSjEySolKgNxiHDi9LnOj2ialUzTMmixuil35MDxK5zr10rHoc2eRF9Fw-nPjMgVHMiJbdT2anIxmzN_X9-N?purpose=fullsize)
+
+![极速狂飙手游下载-极速狂飙(Gran Velocita)官方正版下载 v1.1.03安卓版-当快软件园](https://images.openai.com/static-rsc-4/r0P1CwIsB3uotj8ZJ0rSxrV_GAp3ph37mpGjbOskkky4fNwyuw2lnu5UCUixBxbJ4HrrYrfmsSwRx5ZyF5ikjQcoxQOy2EMoNnwzGXDNLBmGTz_imtUx71T7vl_nr7dstezMuJdjOMTVz2_LKLoBFYBbDr8x_ZJ11lSsudFjJFXURRSsghz1FptndRIhyBN6?purpose=fullsize)
+
+![Forza Horizon 6 Photo Mode: Best Camera and Graphics Settings](https://images.openai.com/static-rsc-4/EdE1lk1xyREvMLrTpyCTDjZMNGaOi4_PC7n1au8UA4mk3Lu7tY-DkHjncDp8Okv8AP53cO7ShBcOLKZfhGo7jVT5MEtutRe9qA1bsXbCV2f7S-J1zVMDkRD_pErXl1UaVsSsoErIObjM8zdHePlooO3XWB3DRFShXnFR5Or5QNwClUnY1RY0X0yGumEOuwba?purpose=fullsize)
+
+![Steam Community :: CarX Street](https://images.openai.com/static-rsc-4/tGZBbjqRC3HMRbP1CXIl-VdwQf-7SqT1P58zGg8GbJugwJRg5k3KYSAM3rcJhPLvlIoMrTHgAxmrnTi1tSsHIaLjI3DPAl5tSxxFYE9rchNMuuU-f7Y9tkKQeI2usLTJCYNAEC_Zfw6kXNvgros51vfqPT-4FMesIGHX41pImyCTRMQw3m6yxH-otwaVOQEw?purpose=fullsize)
+
+![Real Car Simulator :: Behance](https://images.openai.com/static-rsc-4/xK0AZS0HLeFi4UD8y4EMtWSHkI9ZKVt-m-MybBQvo4zBkm8QzaNVN7TfR1UZunt_m-P0NGLJg1mOxS-x5uVAQpgZssLCwNpL0DECS__D7OyNG6oELNVAFdA4yXwN5aoEM53ffdJ2HuonA_90R_2sIoIlr7KmnLXnEjtfhRWIOf8f7QiUCPbXA4DeIbSgQYr0?purpose=fullsize)
+
+![Gran Turismo 7 Review – 15 Reasons Why It's Great](https://images.openai.com/static-rsc-4/KTk4jO2CacbKfOORmRGEPSzBrPxcvz4Y8yBCv1vq4yf7BHPx_9JxHmyRk7O-PDFqzOdnWAOSY_xgRQSzoBq1pGUSybteuOJmbVU6AbrtXWcMqSKqwdQqnAVYQ5x-t4lVux6f9CswHmDTt_dJLx3Imb5_KruAy_A4QU8gnd2sH38mzKA5y7GdN65I7muatLj3?purpose=fullsize)
+
+![ONLINE MANUAL - GRAN TURISMO SPORT](https://images.openai.com/static-rsc-4/T1ujD3cm2QhlS4qQpXf-9F_6Z0kMoymie_fkPeJ1OXJMKCJOLH_mA6RvGB3qORA7sa8MC1BjVKEWZUh8iFAYz_-wuI2WZnN6l2UCabYazJ2tbbgR_QEXqBpEeMRY3Cp8u6dvYKF5oidWQn7dREjxLuUYxuOBqji6ert4Cnipwd1dTn3_DDJOe0jfSigC0R04?purpose=fullsize)
+
+![ROD Multiplayer Car Driving on Steam](https://images.openai.com/static-rsc-4/Gk0770klHA0ZyF2zIHXKQ0fmUDrFzwTKkVs_RUTRDXHE8pki8cFEWirT_6o0hJep-rCOvr8w5Y-_DKV0SAuxkYA1DQNw3284yjYmEYkmK5JZEQGFkfes0N1Qv1POqdc0OltisR-nuSaH51t2ih0zriZhV_wyvpJtXPyUFDl2m0wBBZOORO-jOiqgPn43U2hq?purpose=fullsize)
+
+![DiRT 5, versatilidad y diversión arcade; cariño a las cuatro ruedas - Meristation](https://images.openai.com/static-rsc-4/vjEEAQg49BiEZrP02Hin45w7AWFbbFtwVyNUVvXevhM-CVsEbRZqcZGtSCzynht6PEx8MqRyjNUnGjDUFAEZGl3-D3NfOJleAOboorxOYemRDGmHTJsWT-M8mcI96zhGWRukMqifAcFsvVdIkzK264MHaqpwux4Uc5G99J3OkE_dr2LE8pluL5YceBDzrQGc?purpose=fullsize)
+
+![Full bait crate map | EA Forums - 9493485](https://images.openai.com/static-rsc-4/1UCepre8MvGe6ikbAT2rQfUKNLkoJpvDe3lD7Hh1gUTdJkNJoeqch6W9lRFJencs6e71ftp33YfNbqeG0ArQ67_KVHnCDspqOSP0TOsjcgzcOEGpO2MBbdAbTvULyEzUKV8CrJusl2HSunxb7j5ESofXeCvMV2bGt4WAOJGQVfK3Z8JxlP4C76uAEcjz5FlD?purpose=fullsize)
+
+![Formula Car Racing _ UI Design :: Behance](https://images.openai.com/static-rsc-4/wYaR0OI270JJcnCGQqxHQgD9N61bz_FhRRxFzaQUL4G_9zu0BGWiOd-oPfJ2dh7giY3qGtlLHPJcz22y8GjbYjQ1-lvgjd9NNFX-Ol3eqWlc35gJnbjs8oSKoE1OLeXVYhGnZixbNlTgzhC3K-31_Un8lhxfh9TBxWyqiNSiwPhpyZQA2xGO4On-LlOPCL6U?purpose=fullsize)
+
+![ARをはじめる - Assoluto Racing Wiki - atwiki（アットウィキ）](https://images.openai.com/static-rsc-4/j9NBXmxw4vASV78siTgGuUajpvp79E6djpHgM3QCpWbf1crjdqiQNSC9I26K2Vtrjc_zgqy7wT-7agK7lmyzdIcC2sZ3-8oEaN2RII_ti83R4t5ZF8WrVLyak86Unnkw0ciagOHcLlozrhyuM21mNSOXmiWIB_ZPQYQlxcd_wTSrQDyk_vLG6g_p46WEx5Z6?purpose=fullsize)
+
+The important interface components are:
+
+* Speedometer.
+
+* RPM/tachometer.
+
+* Gear indicator.
+
+* Mini-map.
+
+* Position and race timer.
+
+* ABS/TCS indicators.
+
+* Pause menu.
+
+* Garage and vehicle selection.
+
+* Graphics settings.
+
+### 2\. Important discovery: the original source code is public
+
+![githubassets (Github Assets) · GitHub](https://images.openai.com/static-rsc-4/_w49QwnCVsdeNClAOVtTqABx4hyjeCRo7NtbAbCrhgxX5NgVjNuhWNgYjTpNG1KfgM4SfMFX2hV_Ey7L-jhJ1T1Qzqqo_P7Et8_pDAOah0DMMAm8rqZgSx2Lndnv_sn2mr26AOUHb59ILeUGMUsH1pJn-jongmOqzU3hmR22JtKDPqH3168PB__GKnMaS250?purpose=fullsize)
+
+Original GitHub repository
+
+Leonxlnx / Strada
+
+MIT License
+
+### Strada
+
+The creator has published the game source, procedural geometry scripts, Blender projects, tests and runtime files.
+
+  Open original source repositoryRead technical documentation
+
+This changes my recommended development strategy considerably.
+
+The repository documentation identifies:
+
+* Three.js and WebGL 2 rendering.
+
+* Blender 5.2 for original vehicle modelling.
+
+* Procedural road and terrain generation.
+
+* Vehicle simulation and collision systems.
+
+* Audio synthesis.
+
+* Graphics-quality presets.
+
+* Automated route, interface and gameplay tests.
+
+It even documents the terrain streaming architecture and vehicle simulation modules. GitHub +1
+
+My recommendation: Don't waste time rebuilding every system from zero.
+
+Use the open-source project as a technical reference and, subject to verifying the applicable licenses of all bundled assets and dependencies, as a potential starting codebase. Preserve its original license and attribution. Then develop your own branded game.
+
+This is likely the fastest route to achieving comparable quality.
+
+### 3\. Our proposed game: MindSparQ Mountain Racing 3D
+
+![Ferrari F80 Drifting in the Alps - wallpapers for Samsung Galaxy A11/A20e/A20/M11, Xiaomi Redmi 9A/9C, POCO C40 (720x1560)](https://images.openai.com/static-rsc-4/gPsnZfOmdO5XBNnCjam9thbQI4EKTeYuMNLgRE6exTR8AcvPTa5-DD9Tfv2OqzmpmZ_wpfGOw-D4PHBW-Ai0AhmkDOq5Fh9E03y_eDnORGqdKkhRlL3ij6bDoXugtjj60hMPws5eB5BQ6Txd2LdZvyihMSZNUHwbfLrpFMOKGj2gS6OLeud6J-IHG7OJJkzx?purpose=fullsize)
+
+### MINDSparQ RACING
+
+### Beyond the Road. Beyond the Limits.
+
+3D RealisticOpen RoadWebGLSingle Player
+
+### Proposed game specifications
+
+| Component        | Our target                         |
+| ---------------- | ---------------------------------- |
+| Game name        | MindSparQ Mountain Racing          |
+| Primary platform | Desktop browser                    |
+| Rendering        | Three.js + WebGL 2                 |
+| Physics          | Custom vehicle simulation          |
+| Road             | 24 km continuous                   |
+| Stages           | 6 connected regions                |
+| Cars             | 3 initially                        |
+| Race opponents   | 5 AI                               |
+| Game modes       | 3                                  |
+| Cameras          | 5–7 views                          |
+| Controller       | Keyboard + gamepad                 |
+| Mobile           | Touch controls                     |
+| Weather          | Dynamic weather                    |
+| Audio            | Synthesized engine and environment |
+| Saving           | Local browser storage              |
+| Backend          | Not required for initial release   |
+
+### Six environments
+
+![](https://images.openai.com/static-rsc-4/ivY5k_EE8jIeYtkQUeC1PSmxpoOTT6fXw2ctCpyyznN7hkT2JYfFhctaZP88kK15hjQvTyrFWutIzkNJfLgM2lescIxCwwW89a0tDcRDaUptMSFzTvzMPcxf2OSEm25A5QMYIfoDSdZIxVkjO2dMu5BR-bV3nIxe0M3DAMdgMU1DT32BRrCAmIwOm91fSzAE?purpose=fullsize)
+
+Stage 01 — Alpine Lake
+
+Mountain lake, starting grid, scenic bridges, snow-covered peaks and winding roads.
+
+0–4 km
+
+![Jorhat to Mechuka — Bike Trip Route Guide (2026) | MileMarked](https://images.openai.com/static-rsc-4/0VtCeTk-D43giSn-S7F4l_77pNLfAtUTYEuS5olV95TRD7A8hZto_h9ek1L4HOeD1OMJvU63gfbBHPoOxJna6orMGL4sjaafZuTZRDhsBiH2LGpjibH-cajBLRXDqBWDM1C2yjMi-TrLYzWrnxM-7SH1GyNNodwdiamp5EglFGPXDFwNDO9KJhu3Ny9U6lu6?purpose=fullsize)
+
+Stage 02 — Forest Valley
+
+Dense forests, waterfalls, creeks, rock formations and blind corners.
+
+4–8 km
+
+![Farming Simulator 25: Highlands Fishing Edition on Steam](https://images.openai.com/static-rsc-4/OfQwZDwBwsO6tuU814wNPf2DOT769b0wIQQBh1xmXm__Mmh5Luui4ngbnDEj1jDaMIPm1I0pjq4uIZxfVdIdKjJlPwuA2C8xnSPpWwZKcfIvU78qyzv_R4aNZJtaHbc0PJ1iT0VEm58lv4zifp_nzK0M5x8XaIZgS2QDZMFjknQLoFYrJHuxc7Ri3bH8o-Bu?purpose=fullsize)
+
+Stage 03 — Riverside Village
+
+Traditional architecture, harbour, stone bridges and narrow village roads.
+
+8–12 km
+
+![Wildener Bridge | Graubünden Tourism](https://images.openai.com/static-rsc-4/l7XtFpPOtRVYEVDf7IVFIcO9R2OaAmXUgDDw4dbsQGiYJ9zvCo4tkTvZ5zP4MUaUECgo4LvtdTzykxfaLnLbiNLyGRNFx_O0VieC2Fo3YMPkRAqOirgACoMYtMt1pnawPM-Pg5Wa1kvbEaEIA9ipOEaHm_JsJ2JrC0O5BGMww1hRfsfouFw5lv5TAn9rW8bM?purpose=fullsize)
+
+Stage 04 — Mountain Tunnel
+
+Rock tunnels, elevated bridges, mountain shadows and sharp hairpins.
+
+12–16 km
+
+![Drive to Genting Skyworld by Car | MJ Travel](https://images.openai.com/static-rsc-4/CBWAwxs_ZsIijPVN3p2PvZ7HGTbmlrviKYeFIRHG3Gs92hrwR_d6TZPhTGzjHvEgOHztPXwVzVD1zQDHFIZOdgjAdXBGRbNDwlMtnFEb1QmblJLvyUYood8WXZcXwM3V7h8ssoL7LIO9M2EE_s7JaDZ1Sgqu2UNLab_juNEOuDhXh92TMf7RIyrxwTlJxivp?purpose=fullsize)
+
+Stage 05 — Eagle Mountain
+
+Cable cars, observatory, cliffs, high-altitude roads and spectacular views.
+
+16–20 km
+
+![Mietwagen Kreta | Günstige Autovermietung & Beste Preise](https://images.openai.com/static-rsc-4/ycB0GhpZcHXO_PH2JYNIR6CsMJO3Q_bh2yS8wl4h_spYgLFll0dsJr-B8VvIyA_iCflLDswDxo9jcXXglDoPi7cYyb3lBQeHxJkOl4ZYNky82yHjQ8TosjqMHuYZOw16D0SRU__C81kxi_ul2EMfr8AChLy3qO6OBVZvZh415vjW2OedVAKuwoNWhipmhQmh?purpose=fullsize)
+
+Stage 06 — Sunset Coast
+
+Coastal villages, cliffside roads, ocean views and a lighthouse finish.
+
+20–24 km
+
+These are proposed environments based on the reference's six-stage progression, not copied geographical assets. GitHub +1
+
+### 4\. Vehicle system
+
+![Beeyond](https://images.openai.com/static-rsc-4/QL5B-69HKW6TFvLsioJdOE1_LhIuIQnr_Fz4LP2cynI__h_Q-fxXho_4cGzdnnlv3XOb16-E-1yj250gSOLMUA8KmpUexV6pCOQ-bxCR5grQtyYM-zFe0FXgocFHGBkLiDSiACvhFEl4BdskuCT4KxxGg1wd8nOId31_795q8WQCkvEk4yli_2ObO8qeHqam?purpose=fullsize)
+
+![2019 Apollo Intensa Emozione: A V12 Hypercar Built to Evoke Pure Emotion - rideicons.com](https://images.openai.com/static-rsc-4/pMXMEemobvCHHQP7eaenNMP4w08Q9_Lit4UNFLXQBs3gesdwHrCFyGPIu4I1Xb46Ztk4kZVUxsAUyIOP42MZwZQo2OcLK4YhFs7pTsl-u9__JXHM2yuUihtneiteoiBov8cc5h-4biL-D9EXD5K200ROaML36wRxgwOppspafHtOIN5F2fKHVHVvX7ynQ_cy?purpose=fullsize)
+
+![Ferrari 328 GTB GTS 1985-1989 3D model | CGTrader](https://images.openai.com/static-rsc-4/ifA_fK8iRFL-AO0o6kP4bygJckx2JTi2UOTKxZ1obKd5SNFWPti9pd-_jYOJToi_9Zi-xe0Wmuz6v1xSifMYkB7dCjuK9k5DLob1WqW-qVplZ8ejO_TeF2fovgD5w8NfnB5IJxVsIkEgUF6qnaOuzkAz6FD5Mc-33jlYuYBBQX-1Rk1FuYTNYh1V-piQ4mPc?purpose=fullsize)
+
+![Aston Martin V12 Vantage Coupé 5.2 V12 Bi-Turbo Neu CHF 375’000.– | Carmarket](https://images.openai.com/static-rsc-4/KHuPv-JGj5FpzycT0OU8Nz9hBlZtxMrVhvvfG5XdYaIBy53v_YOa6W2NInsnjPexZndIX6pop9RkijYozY230MUwudpBGm2nps1Y82nlQIj8CSg_m-mwbxHz_-CS7OZpOc87mDGaFKyMp3hDaOOp1lfb6LoHtXW6IHyUUX2IC5B5Lg-c1nFLokSooclTkveO?purpose=fullsize)
+
+![Unleash Power: Ferrari SF90 Stradale](https://images.openai.com/static-rsc-4/icxmS_Rk2Pjr5n6IW7-EKHTAr1CdLANeFPFpJ2DGuzKhqPENNnr1rODSTnfvqQpw8wbuj2WQOTKhiw5_syjADcoR9FoAgtsv5XZZ_maPJXBfA2CwP6KMosfmecXktKQNfcI5ahWdK6ixzKBDEdfKPTOtHWFh83TBvb-apuv7Ge8M48AlbXEAT3m-4QXmO2dM?purpose=fullsize)
+
+![Lamborghini Countach 25th Anniversary '88 - DG EDGE](https://images.openai.com/static-rsc-4/AF8UVixZ7wYCSXOhWp6J4-MmtrMrLgZ_Bbr9Qhlnvh3rFMu4dCfUOLCma6xePi92ob4WP2gsgLRpAMUbV69CxBjfIe5nt7FGZXjNDbIinF781rHFW24_yiLBKiWG-GL_7V4O8BWbS2OMthciQxdO2n1kz_s71c6rgXT_-XjALm8ifccCr5V-4IyLzU87zkZ-?purpose=fullsize)
+
+![Assetto Lab – Best Free Assetto Corsa Mods – Cars, Tracks and much more](https://images.openai.com/static-rsc-4/NZOmOu6ROqZIVb28ro2m7N7DDQ4gsKBkVDnIhTf_BGJJOzJMQv-cseRPM3Nx6a0xEbBG7oXr4Z4tHEnjFf61ZXfxTN7lEKKbCwQeXWdEKmML0yiBnH_g-a8JCswZPJAN8lGBEr7hBzy0n9J-nGIYk-2bQGHgazsFvYCDO8PNvXdzh9-syGnCgQ18hUHYX6E1?purpose=fullsize)
+
+![C'è una nuova supercar italiana con motore V12. E non è una Ferrari](https://images.openai.com/static-rsc-4/AieN5IulUDALizKh_GXnR6Ps1D2-Nr6o4EoNdr9PL93ZMg7Dl8uQpWIEDPxKpZXkKGTn0_xMPs1HTGPhZtj6Nlc6mmUY-3R7hrZ5l18Ku5zblBV-zQHdisNafFaPN4K8vU07t4OWO-xmz3avu8lP5g5_KGjHVHzybb9yK3Cd9FEO1ohn29CFhLD7bPzCDstd?purpose=fullsize)
+
+![3D Mazda Rx-7 Fc - TurboSquid 1473768](https://images.openai.com/static-rsc-4/Rd-0HMmKZk4afsywvo5chMKd5Rxu-J75s8SjLel-DXLDTPMMs8gb2yeRY-76zQhiEwsOhrZ3cBoxyzCrqVRvkBlFLGHP7ENUoLFrykLbrQ7tJZbnQySeVst70uFUMG5pPc64uscqpInUBQ1icUNwn_pV3lVwUkpkyY9Crh-moq-ePh64XP6Lt56443K1s6_a?purpose=fullsize)
+
+![Q BY ASTON MARTIN: ‘DBS 59’ MARKS LEGENDARY 1959 LE MANS WIN | Aston Martin USA](https://images.openai.com/static-rsc-4/AANPhfRggtTCH_P_mTPCb-3-CpJC5zE-2jrZjcs-QXctGxQ6_A82gPzSQaH9ZG6Hxm1qxXT5pmZeEDG-lpM3uQ235ZpsNizvUOJ8uCDSsh5oyBoeBw80XG2idR_SirllFam5pR5hwnbnsU1EzYlFDMq6wnYPBe1FujXj2TugemE-LOow5kbmEpRUaHgJlnEs?purpose=fullsize)
+
+![Ferrari Laferrari  - Superhive (formerly Blender Market)](https://images.openai.com/static-rsc-4/1hozlOfg2H52nakSmw0naxecP_sfuHW-xImIW-GxsuSYpOl04zzkfJ1VGxUepT_wkxCbVu64eAtoDAEa55L_yOKAZh61sjWs71lkqu1Sc_4hOUGy9kI0uMfG4YBQfsXJA01uv0bzER2MGxjRbkyiQL-cbYDF0SyjLBELVDhJgTptMwtznBKeCPw2wwJg1SC_?purpose=fullsize)
+
+![Model Overview 944](https://images.openai.com/static-rsc-4/S8enxcFiB41v_DG21Jf74BVguWc02zkV8itdAYHr7L9HNiXE6N-yjadp9vgBiamk-_faCu7H75nXHyCRpcuA88iDfcRWuPZZin0D-OpMH6Kg46h5hhOQ9EJrpmtmdfddain630q_IRhNZGGlIQqxda4_PdaXcUsl0B-O--ZK_rPgpBM8rdtg31bo5A6e5v1N?purpose=fullsize)
+
+![Aston Martin Victor 2020 - Car Voting - FH - Official Forza Community Forums](https://images.openai.com/static-rsc-4/bZoYReOSgPAqVMTYLMH2IYp6wdbrirhybiosTXbjEbNl12Csix5A6JouFe58rxFc-nhEgayalVffzrXyIyMAkxLOMxPuuFvS70A6fnNEPwDk6nWbv18Nyx6r2rV2IoUslmJeycG3GfFcXYgvrbPESTjgYgsRySUsoKzaG5d1uihTQxpfwRKw2tJ3hd9b2FNl?purpose=fullsize)
+
+Create three original vehicles with different handling characteristics.
+
+| Vehicle           | Character                      | Handling  |
+| ----------------- | ------------------------------ | --------- |
+| MindSparQ S6      | Balanced sports coupe          | Beginner  |
+| MindSparQ V10     | High-performance supercar      | Advanced  |
+| MindSparQ Classic | Lightweight classic sports car | Technical |
+
+Every vehicle should have:
+
+* Independent wheel rotation.
+
+* Suspension movement.
+
+* Steering angle.
+
+* Brake lights and headlights.
+
+* Working cockpit.
+
+* Steering wheel animation.
+
+* RPM and gear synchronization.
+
+* Engine sound variation.
+
+* Collision detection.
+
+* Damage visualization.
+
+* Custom paint and wheel selection.
+
+### Vehicle physics architecture
+
+Use a custom fixed-timestep vehicle simulation.
+
+The simulation should calculate:
+
+* Engine torque and RPM.
+
+* Gear ratio and drivetrain.
+
+* Acceleration and braking.
+
+* Steering angle.
+
+* Tire grip and friction.
+
+* Lateral and longitudinal forces.
+
+* Weight transfer.
+
+* Suspension response.
+
+* Collision and recovery.
+
+* Damage effects.
+
+For the initial build, a simplified raycast-wheel model is practical. Refine it progressively rather than attempting a professional motorsport simulation immediately.
+
+### 5\. Game modes
+
+![Alpine A110 (2017) Essence 1.8 Turbo 252ch : fiabilité
+ – Car Verif](https://images.openai.com/static-rsc-4/NdQA8DCoxcrETuDJ4fVNyqeo2XO4Tnf6EqBuBJDEQN00Oo5ORMxB56g5dmaj3pqrkSpRqOSan_lABwf0-bpNWoepnGJSJMNMe4Nmil1gQtUe5Lr4rb3WukXRqMI-RZHgA2m2J6FBKAI3LS7Ky_qOKun8VoKnDEICYkXFe72MMgVGg7b1eURgsMRt888oHahZ?purpose=fullsize)
+
+MODE 01 — FREE DRIVE
+
+* Drive the entire route.
+
+* No race timer.
+
+* Explore the environment.
+
+* Traffic vehicles.
+
+* Cruise control.
+
+* Repair and recovery.
+
+* Photo mode.
+
+![Need for Speed: The Run Review](https://images.openai.com/static-rsc-4/ZbX6v3JdlH8Uvylg2bhx2h5cuzpGZbvS6H8n-fQ28N9LxN-LZAxhzy6Gq1PA5Q76zJME8svN981jAs_rAwOqaue0gaBtSauzAI77KNDCt9sGPDB3EvocAZidaeLxWp3lpwUNo_UR9twsyg1-UcRkyXj4NkGQEufOvRtY1i-ZPAR5JGDiqIXaDMCOCab_YfMC?purpose=fullsize)
+
+MODE 02 — TIME TRIAL
+
+* Six route sectors.
+
+* Race against the clock.
+
+* Best-time records.
+
+* Ghost vehicle.
+
+* Sector timing.
+
+* Penalties for collisions.
+
+![Gran Turismo 7: apre l'enorme salone virtuale con tutte le auto dell'esclusiva PlayStation](https://images.openai.com/static-rsc-4/3FbeHBXUatmdKW0kAgzI_2GLrJA8dieFlmfJlt5dzDlRIQty4x5xVHexy_64HQJ1tBamDo2UYdEQWAa7nVhuuREqMxtifFDQNUJi57AsnSUjz-tMQtI3QX81QjPtgoVnnX9rSn377imf9fUD8ZpM_81I19DUzhTE8OWkmdvovlwXAbulMRijhBSfhUku8WXe?purpose=fullsize)
+
+MODE 03 — ROAD RACE
+
+* Six starting-grid positions.
+
+* Five AI competitors.
+
+* Race through the full route.
+
+* AI overtaking and braking.
+
+* Position tracking.
+
+* Finish-line results.
+
+### 6\. Controls and driving interface
+
+| Action          | Keyboard |
+| --------------- | -------- |
+| Accelerate      | W / ↑    |
+| Brake / Reverse | S / ↓    |
+| Steering        | A / D    |
+| Handbrake       | Space    |
+| Gear down / up  | Z / X    |
+| Change camera   | C        |
+| Look around     | Q / E    |
+| Repair          | R        |
+| Cruise control  | V        |
+| Pause           | Esc      |
+| Photo mode      | P        |
+| Fullscreen      | F        |
+
+Gamepad support should include analog steering, throttle, brake, handbrake and gear shifting.
+
+Mobile should have an independent landscape touch interface with steering and pedals.
+
+### HUD design
+
+![ONLINE MANUAL - GRAN TURISMO SPORT](https://images.openai.com/static-rsc-4/V5oFf6znMbGgeZEv_kccP-qQb773DG4K3OK8GaoBH2tUeKkuFnb0FqDsXEPE8CyY2WDGiIzB7lcSz1BKjcJvXahSZgU-A5BCnwtEVACDJL-njT4bLNyj0tW1aVCP0ldMt53a5ftVABo--zls1MT__n0AxwDJMkn4IXOVD7xvS_EXt9zRIqTQsSGGpNB6p-Lh?purpose=fullsize)
+
+The HUD should contain:
+
+* Large digital speedometer.
+
+* RPM meter.
+
+* Current gear.
+
+* Mini-map.
+
+* Race position.
+
+* Race timer.
+
+* ABS and traction-control indicators.
+
+* Damage warning.
+
+* Current stage and distance.
+
+* Pause and settings controls.
+
+Use a minimal, premium motorsport interface rather than a crowded arcade-style HUD.
+
+### 7\. Technical architecture
+
+This is the most important part of the project. A realistic racing game is not just a 3D model moving on a road. It needs separate systems that communicate with each other.
+
+### MINDSparQ Racing Engine
+
+GAME APPLICATION
+
+Main menu · Garage · Racing · Settings · Results
+
+Rendering Engine
+
+Three.js / WebGL 2
+
+Physics Engine
+
+Vehicle dynamics
+
+World Engine
+
+Road / terrain / scenery
+
+Audio Engine
+
+Engine / tires / ambience
+
+AI Engine
+
+Traffic / race opponents
+
+Input Engine
+
+Keyboard / gamepad / touch
+
+Camera Engine
+
+Chase / cockpit / hood
+
+Game Manager
+
+Modes / saves / results
+
+PERSISTENCE & ASSETS
+
+IndexedDB · LocalStorage · 3D assets · Audio · Settings
+
+### Recommended technology stack
+
+| Layer          | Technology                      |
+| -------------- | ------------------------------- |
+| Programming    | TypeScript                      |
+| 3D engine      | Three.js                        |
+| Rendering      | WebGL 2                         |
+| Build          | Vite                            |
+| UI             | React + TypeScript              |
+| Styling        | CSS                             |
+| Physics        | Custom raycast-wheel simulation |
+| 3D models      | GLB / GLTF                      |
+| Model creation | Blender                         |
+| Audio          | Web Audio API / AudioWorklet    |
+| Controls       | Gamepad API                     |
+| Storage        | IndexedDB                       |
+| Testing        | Vitest + Playwright             |
+| Deployment     | Vercel or Cloudflare Pages      |
+
+The original game uses Three.js and WebGL 2, and its development documentation provides a useful foundation for this stack. GitHub +1
+
+### Recommended project structure
+
+```text
+MINDSparQ-Mountain-Racing/
+│
+├── public/
+│   ├── assets/
+│   │   ├── cars/
+│   │   ├── roads/
+│   │   ├── environments/
+│   │   ├── textures/
+│   │   ├── sounds/
+│   │   └── UI/
+│   └── fonts/
+│
+├── src/
+│   ├── app/
+│   │   ├── App.tsx
+│   │   ├── GameShell.tsx
+│   │   └── GameState.ts
+│   │
+│   ├── engine/
+│   │   ├── GameEngine.ts
+│   │   ├── Renderer.ts
+│   │   ├── SceneManager.ts
+│   │   └── AssetManager.ts
+│   │
+│   ├── physics/
+│   │   ├── VehiclePhysics.ts
+│   │   ├── WheelPhysics.ts
+│   │   ├── Suspension.ts
+│   │   ├── TireModel.ts
+│   │   ├── CollisionSystem.ts
+│   │   └── DamageSystem.ts
+│   │
+│   ├── world/
+│   │   ├── RouteManager.ts
+│   │   ├── RoadGenerator.ts
+│   │   ├── TerrainGenerator.ts
+│   │   ├── EnvironmentManager.ts
+│   │   └── StreamingManager.ts
+│   │
+│   ├── vehicles/
+│   │   ├── VehicleManager.ts
+│   │   ├── VehicleConfig.ts
+│   │   └── GarageManager.ts
+│   │
+│   ├── ai/
+│   │   ├── AIDriver.ts
+│   │   ├── RacingLine.ts
+│   │   └── TrafficManager.ts
+│   │
+│   ├── modes/
+│   │   ├── FreeDrive.ts
+│   │   ├── TimeTrial.ts
+│   │   └── RoadRace.ts
+│   │
+│   ├── camera/
+│   ├── audio/
+│   ├── controls/
+│   ├── ui/
+│   ├── storage/
+│   └── utils/
+│
+├── tests/
+├── scripts/
+├── package.json
+└── README.md
+```
+
+### 8\. How the 24 km world should work
+
+Do not create the entire 24 km world as one enormous, permanently loaded scene.
+
+Use procedural generation and streaming.
+
+The original project documentation describes an 80-metre landscape streaming packet architecture. This is a useful model to study. GitHub
+
+![TerrainAxe: Landscape Modeling Tool for 3DS Max](https://images.openai.com/static-rsc-4/qn6ogATmN5gRZEkcG6hXMJ3Ws6_CKDISl2HgmZgxlP_kbERBMdQQuRVdeTra7Hnx8rp-ZaQa7p_PV3RraQ5vEs6vR8IlJM8ck3Eaq75GSYpyge8J7XiDDKphnlMkAdgwVA3CiD0uEypD83b1xkio92hWGu5G6D_IuA0II0nd5dlYUG9wwMm-PM69m2rRpYWW?purpose=fullsize)
+
+Recommended approach:
+
+* Define the road using a spline.
+
+* Generate road mesh along the spline.
+
+* Generate terrain around the road.
+
+* Place guardrails, road markings and signs.
+
+* Generate forests, buildings and other scenery.
+
+* Divide the route into streaming chunks.
+
+* Load nearby chunks.
+
+* Unload distant chunks.
+
+* Preserve road continuity between chunks.
+
+Important: The six sections must connect seamlessly. A player should be able to drive from kilometre zero to kilometre 24 without a loading screen or artificial stage reset.
+
+### 9\. Realistic graphics and environmental systems
+
+![Ultra Photo realistic Assetto Corsa graphics settings
+PURE CONFIG >>
+ | Patreon](https://images.openai.com/static-rsc-4/CSkKiRxJuy-7huGOuRxy8cLQcjXICw4Q-HEGCbVBuD4-319firGI0cvBBuYEWziW2PMRdzLFp7Sw4DCDsQDFOFiauOOe4OQbpXWCcgfsUdX_hMD9URth5gEAEQ1sNtyU4il8G3bu2sjnN8dBDacBY-WA556vZA5uwa_1cNbKKBHyxVULOA7eSzzLBWaEh63s?purpose=fullsize)
+
+![Screamer - Digital Deluxe Edition](https://images.openai.com/static-rsc-4/1af-VqAiSQ4ZTwpY2IwwIg40-XUbLM7gI9iM4WB6_bl99ymwY07wcvWsXDaFkXPtwQkvURAHLNRgjC7aIGckWOSAsrwsEwxvC1eUe6_9XGCRf8G0y3STb-MxcwfIxG8195gBMFxhGxKAoo4EH1p83PW-ExHq_Sx8dD829vF0sueGv5pu4yTKojesTHFDm8ay?purpose=fullsize)
+
+![Driveclub is insane! | IconEra](https://images.openai.com/static-rsc-4/FlFDXKAp2dwPIEEuvHhzvBsnP0ztP1iMQMdCvmZJaUQx7GQEYh_D8TlMwvafPMwWVh1m7IbzwsgsReCYXw5M51sMsOhrYRbjTf1jV6aEWB00eb2_AyEtlvLL5YPgFqAwY1DV6DxdsczUsq14q_wGfr0vQTGOvBtQTlygWBBTx_jfj2rOVOZHfVsrYlZeFp7N?purpose=fullsize)
+
+![Wreckreation - Official Game Site](https://images.openai.com/static-rsc-4/t2yXxJG2hh8qDVNZYWMEStLLBjoUCzOktrPZqtRSuhEZ7mHxTrtimCPdlMJkwXFQOtBwPzubmcSGXatFd1JtaOvcwVZTs1TG0Oq18n2VdIG2fjH49pykx99kjz4VWqSSB-ugnrATUYkG_BuuClRTMqWo0VniHfvN4X2SWiyEaVnD908MnYQaQ8KYv7emUU_V?purpose=fullsize)
+
+![Buy The Crew Motorfest PS5 Code 🏷️ at best prices | Gocdkeys](https://images.openai.com/static-rsc-4/CtMgnYoBPzVtbqyGObFVXjJ2eJazHwIVGh8c6RhMFkw3qM0CZa-SvdC9rB7y_RkjJ8ETkiLM6wHaHwOFFFuXiM63JAILSDm9bV5ls_nIQccRSW5d6uE1APexgPfio2PjFytTSpnT-zVyh62zJkn5vEjVudierIp2Y6K6WZgIiaRc6z6Ywtg_c766H3Hd4Jaq?purpose=fullsize)
+
+![Транскам открыт - 28.03.2024, Sputnik Южная Осетия](https://images.openai.com/static-rsc-4/qE1DU3E8H1Az0T-XxgXvA4nVslyDU2x6GD4z2BqUyQW0X7Cc70P86oduCgTaBrWhHrJcgcdsq6kM3EAMTZyPYv7NEGz3vHBqnj37ECIe3_vpqZ5zY4AmMVTup6HDNA1XV-O9E4QYr3J1_0rExD5VNGNcu7YA5Wi0KwuWSGTp4ryLIZGs6xAkxyvr4R1CQisM?purpose=fullsize)
+
+![Обзор Assetto Corsa Rally: новый симулятор ралли на ПК](https://images.openai.com/static-rsc-4/I-WYsbkA-PiUib0XPHvqVs--DlsEzKQ72SSgIR8tExCtbUG0B2AxmbM24_dXOKBTkfkSZkSnXuidUOyVHdj-e3PitI5lwd3cizSLPzGi9dFNucp3ryHq9uxbxk49Gi5brS4S8Uw122TcSSu5shbocZflTuJnMcH6N4EUN6gG1t1-pAzsg60r2vuSAmGw4j1a?purpose=fullsize)
+
+![Assetto Corsa Competizione  - PC,PS4, Xbox One, Xbox Series X/S, PS5 , hra od Kunos Simulazioni /505 Games  | Sector.sk](https://images.openai.com/static-rsc-4/OYW1dwpGYA8S9nWIRPla2ejS5kYKkGm3nBtWIRcmDZkB3QSuBjAXs1mXWDKXQLC7zHdRbannOjX_l66dJF42QOPSjxpEUMKmf9a42KlSnrPIkQCS_Wa2KZGnsdyBDjs-9W7lHNo_zgqLo3pI35P_6ZqRZWfKWW3uJV1VC82NJy6ZF2qhcw_4rLou_LkNUCYF?purpose=fullsize)
+
+![|RSR| Real Sim Roads - Photogrammetry Maps for Sim Racing](https://images.openai.com/static-rsc-4/rExn2fdtcu7pAUzXkei4vPVEXGSX96qPN4QVSJGRFuSw1Tg86xtuEP-yYXZxHMyihM7z20QdTPRE7QoiHnQxkPJwk63bZDUEmt2-16QMmNj-OdARwAhZYE8BZ019E0B1RT-QdwPOGuvvujWcLJhc-e4Ol93psKd3aRqWrteBhTTaUb9z3XhdUo8BjL1OwEJX?purpose=fullsize)
+
+![Official Competition: Weekly Photo Review (weeks 1-8) - Page 4 - Photography - Official Forza Community Forums](https://images.openai.com/static-rsc-4/xSPHhYNnBxbRX-Z3ZXSMNK4aoOXmVA4OsWOHxf6Awvw9Idk5eKDi9xAQloSl4HppolCX7P0uT4jXqBmJOPWe_1OqDRb0bwzXuEnhWP2xzbP6C0jx72-iL_ekORuqJyE2noLMzgqq1IQvntMuBYqM_T-R8JhfPEAyJgUYf1OMnHmia9IH0hYCVG6TQesDKoTo?purpose=fullsize)
+
+![TT Sim Racing - 9. OLR - Penalty Zone Etiquette](https://images.openai.com/static-rsc-4/kUA_XqF6WdiwnzykrYNAffULOTjtK3JtYTGrjD2x2YSj5ffnP6s6yP7FYB3nBlg5T2wU00Jw4fXmpOHDyRGFA6matDogQv4BfQdXXpYxAFngI2cF85kaBR58bE6XhGxkWKEz3kY6I-Oggk0w9ELXvvfCXwgG4lzx8uXu7N_B5j1s2Cmg7YM1ZsTNuUp-M2iy?purpose=fullsize)
+
+![Traffic through tunnel at night](https://images.openai.com/static-rsc-4/8c0R13eq40lkAx5rYoUN1Q6_HqXSgh9yAhHhwy0paM5852c0FRQawnSBaNl0Yd8gLU3UhrzHuzRfqjLcCXNClnpBPYbMl1QmuWgXuc4HhVwESav1FMi1TF3h04iJS9Qz3EF-FVVwdMtkVZcNUV5s0dDgiSolL1c4PwZW3VqnWSg8FTq5ZmRiOM3BLIy795As?purpose=fullsize)
+
+![Latest | Official PlayStation™Store US](https://images.openai.com/static-rsc-4/QYJxwCF9lgvqnfuZjF826ZuIEk4_dJdrN_Xhd_UvPSX0owHG7llWg_6-tkxJlolYevYan1HCgpbVGO990C1_26TW_N6yij3iouukzNxGF7QuCvlD1cKUQMyru0DwB9T-hgCD1iF6pSiIlzB4ks-viwKH7yoso1qN2TPw5B1GJmWYE2sMiu5cbDE9FrXZ9p2c?purpose=fullsize)
+
+![Assetto Corsa Rally EA 0.2  Out Now](https://images.openai.com/static-rsc-4/l6GOS7exHsETeLUruNoQh_nyWFtor_uJkBRtnL5hhjmQ-icmLmPGjj6FnV68wHlgYtPBBb6BFjhxaE5qnfGmvToAIOfCHVt2Vqugj9r7SQtxYFBdOmO5c6YnUXG4zYiE8CDWF8oGz40p_XHAJzXnFEtETInHCkZrNsB13gFvrKZF6verItzuKBY5EP-pV12h?purpose=fullsize)
+
+![Wechsel zur Unreal Engine 5: Assetto Corsa Rally überzeugt bereits im Early Access Check](https://images.openai.com/static-rsc-4/DhV8iKHpTgezITV9GMPTKOOWtulbOdVu3Vue0AwkXq-ykW4SK2sxvH-BTJNHZ3dRVv82N6V1ng2CZWmU-jXf0shcXmYX_JABFzu3PNWBcJWgTnIbZ_jP4bDmr-whK-lo0Ta9k1Q09dUnkW69Zbzy6qgyOK1HeVe4FD4ft8L6N9G7D2Eumw944uiZoLQ7Ih1r?purpose=fullsize)
+
+![Nighttime drive](https://images.openai.com/static-rsc-4/rTqO9LGm5-1xxXKqCieGmW145cwrsfB_cfH28GrBNVxOU9Kye9i30TtcRN86L68XQwUkWNa3F_UXaxPHvgZzcjMp6_rKwqcPGKYYqC7c4O8-wJyZtzV3MGdFu6IpyHvKszRJFEM0dwQgYi6K1Y2W1NWDRsX8cExc0bmFxJHKbrptHPLEZ_iwUAus3kduOSKk?purpose=fullsize)
+
+![Help taking realistic photos in Forza Horizon 2 - Photography - Official Forza Community Forums](https://images.openai.com/static-rsc-4/YGQJPR4Nyl7gh_mYGx4MRX-DWGGig7Y4Mr_VdApcsQA2t5xqnkcz9KAEFJCkf4Y_sGNiqXxy0c3wDGOXTyTqK4yn6luFlp4KeJtazfFvvfvRF6v4DfVhg8VG5yL2XEPoM4GCxo2xz-Srl4npajDG7-R3itqhAqYZCsUM3mFDHWcAMje3CpB3Adx9MAUwLuXC?purpose=fullsize)
+
+![Assetto Corsa Rally Update: Laser-Scanned Monte-Carlo & Dynamic Snow Physics](https://images.openai.com/static-rsc-4/s0dUkFQ6CYDicpjEImPWvhNQhav29epqwf7cxqRSTLhARTx_rO3RINj5A_fFIttkFQR5eFp-JH3tH0EM3o-0lKDzedpsMim0_sViIjoudA_MFCprZoOWSlQEsUVVQMqa2zpWnY7R2zw2u4JagLomR0jvxmohEQp5LofeOdtEBuy_A3mYxENkXt1LyZ-F6Uem?purpose=fullsize)
+
+![Forza Motorsport (@ForzaMotorsport) on X](https://images.openai.com/static-rsc-4/JFlWYm2OrrjXIST824rZcy34wDPpVzRSmt-Dob6IeB_JvH-PvBUymIr4l0_QJFE4iX_A5xXh-_R-DZU5S_MIiKGt_iSqlf62lAFsIVkzgllCwuIy_ZInLi55bHylms9zBS_So3qq7EW_LJ6AoCstQU36dmnJ2g7yZL3yTlDIg-sjaYZXwWtJkLcBU21jpmyW?purpose=fullsize)
+
+Implement the following systems:
+
+| System           | Expected result                          |
+| ---------------- | ---------------------------------------- |
+| PBR materials    | Realistic road, paint, glass and metal   |
+| Dynamic lighting | Sunrise, sunset and dusk                 |
+| Wet surfaces     | Reflections and water sheen              |
+| Rain             | Particles and windshield effects         |
+| Fog              | Distance-based atmospheric depth         |
+| Shadows          | Dynamic vehicle and scenery shadows      |
+| Sky              | Environment lighting and skybox          |
+| Vegetation       | Instanced trees and grass                |
+| Road markings    | Continuous lane and edge markings        |
+| Headlights       | Night visibility and tunnel illumination |
+
+### 10\. Performance engineering
+
+Your development laptop has relatively limited CPU and memory resources. So I would not build the game around unnecessarily heavy assets or high-resolution rendering.
+
+Use progressive quality settings:
+
+| Preset   | Target                                          |
+| -------- | ----------------------------------------------- |
+| Low      | 30 FPS, reduced shadows and scenery             |
+| Medium   | 30–60 FPS, balanced details                     |
+| High     | 60 FPS, better reflections and shadows          |
+| Ultra    | Higher-resolution rendering and maximum effects |
+| Adaptive | Automatic resolution adjustment                 |
+
+Technical optimizations:
+
+* InstancedMesh for trees and repeated objects.
+
+* LOD for distant scenery.
+
+* Frustum culling.
+
+* Compressed GLB assets.
+
+* Texture atlases.
+
+* Object pooling.
+
+* Adaptive render resolution.
+
+* Fixed physics timestep.
+
+* Separate rendering and physics workloads.
+
+The first milestone should be stable gameplay, not ultra graphics.
+
+### 11\. Google AI Studio + Antigravity development workflow
+
+This is where we need to use the tools intelligently.
+
+![File:Google AI Studio icon (May 2026).svg - Wikimedia Commons](https://images.openai.com/static-rsc-4/4ozDJsdISnxNx2mZmfxzb0TuoPWp8Q6gUr8-eq4kr5YXxRzvOgLWo8uuDBWbu2LvJu0ZFc5lDzh1w5HiBFgVE8OR8BJXaHB76tfUAfcC28EaBNQJcb7IASx1t6adMxUW_OKSbjVTJi9Sf2nW20pfRj7eL6Vm6uIYZwE7YYkfLFKI82Ix7PUFVCqj9thlddta?purpose=fullsize)
+
+Google AI Studio
+
+Planning and generation
+
+Architecture, requirements, code generation, design iterations and technical problem solving.
+
+[Open Google AI Studio](https://aistudio.google.com/?utm_source=chatgpt.com)
+
+![Latest Google Antigravity topics - Google AI Developers Forum](https://images.openai.com/static-rsc-4/W0XGWo1xi9e7iJuD-UqKfvc-9MMBshMhL3HmM0qVZr72WWzk1PX0xpiQ5jWVvoMIS28C2VjI0HCCkHa3k42V7CSR_P05Fmt1RiXfTHOy123AABgaHQkrU6VW04LWCb3-kx-GKgAoyXcYnXMEEoYSO1P-5jDnDkSZS-mBsoG0EUZQ29JSf14o_8nWViTE0Od_?purpose=fullsize)
+
+Antigravity
+
+Primary development environment
+
+Local repository, multi-file implementation, terminal, debugging, testing and integration.
+
+[Open Antigravity](https://antigravity.google/?utm_source=chatgpt.com)
+
+![Microsoft to acquire GitHub - AfterDawn](https://images.openai.com/static-rsc-4/MQxBAceGnrUEa4aVYtruFN9023LDri6zwP0riUdkhozgQlDZr5pSjhV80Bw7bGSRJbX3q8HIL-_DEnJVkQp0R8Uc_BE_R-LJUvdgSIVU0wUUviW6N-SykoKlMvY_cSkwsPRwaeCKImnN-Rn-5r80G6ZcC9MFlmuAI2dkxWTMrpjpoOccSANo_rLDTpqgRwGH?purpose=fullsize)
+
+GitHub
+
+Version control
+
+Commit, branch, preserve working versions and back up the project.
+
+[Open GitHub](https://github.com/?utm_source=chatgpt.com)
+
+My recommended division of responsibility:
+
+| Work                               | Primary tool            |
+| ---------------------------------- | ----------------------- |
+| Study reference and specifications | AI Studio               |
+| Architecture and planning          | AI Studio               |
+| Initial coding                     | Antigravity             |
+| Multi-file implementation          | Antigravity             |
+| Debugging                          | Antigravity             |
+| Code review                        | AI Studio + Antigravity |
+| Local testing                      | Antigravity terminal    |
+| Visual testing                     | Browser                 |
+| Version control                    | GitHub                  |
+
+Do not use AI Studio as a place to generate the entire game in one enormous code response. That usually produces disconnected modules, incomplete physics and fragile UI.
+
+Use it to produce controlled implementation instructions, then execute those instructions against the actual local repository in Antigravity.
+
+### 12\. Complete development roadmap
+
+I recommend 12 development phases, with a working game after every major milestone.
+
+### Development phases
+
+* Phase 1 — Repository and foundation
+
+    * Inspect original MIT repository.
+
+    * Review dependency and asset licenses.
+
+    * Establish MindSparQ project identity.
+
+    * Set up local environment.
+
+    * Build and run initial game.
+
+        First playable foundation
+
+* Phase 2 — 3D engine
+
+    * Three.js scene.
+
+    * Camera and lighting.
+
+    * Renderer.
+
+    * Asset loading.
+
+    * Game loop.
+
+    * Performance monitoring.
+
+* Phase 3 — Vehicle physics
+
+    * Car movement.
+
+    * Acceleration and braking.
+
+    * Steering.
+
+    * Suspension.
+
+    * Wheel rotation.
+
+    * Collision.
+
+* Phase 4 — Road and terrain
+
+    * Road spline.
+
+    * Terrain generation.
+
+    * Guardrails.
+
+    * Lane markings.
+
+    * Mountains and forests.
+
+* Phase 5 — Environment
+
+    * Six connected stages.
+
+    * Bridges and tunnels.
+
+    * Villages.
+
+    * Coastal scenery.
+
+    * Weather and lighting.
+
+* Phase 6 — Vehicle garage
+
+    * Three vehicles.
+
+    * Vehicle specifications.
+
+    * Paint and wheels.
+
+    * Cockpit models.
+
+    * Vehicle switching.
+
+* Phase 7 — Camera and HUD
+
+    * Multiple camera views.
+
+    * Speedometer.
+
+    * RPM and gear.
+
+    * Mini-map.
+
+    * Race information.
+
+* Phase 8 — Audio
+
+    * Engine sound.
+
+    * Gear changes.
+
+    * Tire screech.
+
+    * Collision.
+
+    * Wind, rain and ambience.
+
+* Phase 9 — Game modes
+
+    * Free Drive.
+
+    * Time Trial.
+
+    * Ghost recording.
+
+    * Road Race.
+
+    * Five AI competitors.
+
+* Phase 10 — Damage and realism
+
+    * Body damage.
+
+    * Glass and light damage.
+
+    * Tire damage.
+
+    * Weather effects.
+
+    * Repair system.
+
+* Phase 11 — Advanced experience
+
+    * Photo mode.
+
+    * Touch controls.
+
+    * Gamepad.
+
+    * Garage customization.
+
+    * Graphics settings.
+
+* Phase 12 — Testing and publishing
+
+    * Performance testing.
+
+    * Route verification.
+
+    * Physics tests.
+
+    * UI tests.
+
+    * Production build.
+
+    * Website deployment.
+
+Suggested planning estimate: approximately 6–12 weeks for a focused MVP and 3–6 months for a substantially polished experience, depending on asset quality, reuse of the original codebase, available development time and AI coding reliability. These are estimates, not guaranteed delivery dates.
+
+### 13\. Actual implementation prompts
+
+The following prompts are designed to be used in sequence. Do not send all phases together.
+
+### Prompt 1 — Google AI Studio: Master project architect
+
+Copy this into Google AI Studio:
+
+# MINDSparQ MOUNTAIN RACING 3D — MASTER GAME DEVELOPMENT SPECIFICATION
+
+Act as a senior AAA racing game engineer, Three.js specialist, vehicle physics engineer, 3D environment artist, and technical architect.
+
+I want to develop a premium, realistic 3D mountain racing game inspired by the gameplay and technical quality of Strada Passo Sera.
+
+Reference:
+https://stradapassosera.com/
+Original public source:
+https://github.com/Leonxlnx/Strada
+
+## PROJECT OBJECTIVE
+
+Build an original branded 3D browser racing simulator called MINDSparQ MOUNTAIN RACING.
+
+The game must provide:
+- A continuous 24 km mountain road.
+- Six interconnected environmental regions.
+- Three original sports cars.
+- Realistic vehicle handling and driving physics.
+- Five AI racing opponents.
+- Free Drive.
+- Time Trial with ghost recording.
+- Road Race.
+- Multiple camera perspectives.
+- Realistic mountain environments.
+- Dynamic weather and lighting.
+- Collision and vehicle damage.
+- Vehicle garage.
+- Photo mode.
+- Keyboard, gamepad and mobile touch controls.
+
+## TECHNICAL STACK
+
+- TypeScript
+- Three.js
+- WebGL 2
+- Vite
+- React
+- Custom vehicle physics
+- GLTF/GLB
+- Web Audio API
+- IndexedDB
+- Playwright and Vitest
+
+## DEVELOPMENT RULES
+
+1. Use modular architecture.
+2. Never generate the entire project as one monolithic file.
+3. Separate physics, rendering, UI, environment, audio, AI and game management.
+4. Use fixed-timestep physics.
+5. Implement continuous road streaming.
+6. Optimize for modest laptops.
+7. Implement progressive graphics settings.
+8. Never use fake controls that do not work.
+9. Never create placeholder systems and label them complete.
+10. Test every implemented subsystem.
+11. Preserve working functionality during modifications.
+12. Keep all project dependencies documented.
+
+## IMPORTANT
+
+Study the public reference repository and its MIT license before implementation. Verify separate asset and dependency licenses. Preserve required attribution and notices.
+
+First deliver:
+1. Technical architecture.
+2. Complete development roadmap.
+3. Repository structure.
+4. Dependency plan.
+5. Vehicle physics specification.
+6. Terrain and road-generation specification.
+7. AI racing specification.
+8. Performance optimization plan.
+9. Testing strategy.
+10. Phase-by-phase implementation prompts.
+
+Do not start generating the complete application immediately. Produce a technically detailed implementation blueprint first.
+
+### Prompt 2 — Antigravity: Inspect and prepare the actual project
+
+This is the first prompt I would run in Antigravity.
+
+# TASK: MINDSparQ MOUNTAIN RACING — PROJECT INITIALIZATION
+
+You are working as a senior software engineer.
+
+Project objective: Build MINDSparQ MOUNTAIN RACING, an original 3D browser racing simulator inspired by Strada Passo Sera.
+
+Reference source:
+https://github.com/Leonxlnx/Strada
+
+Target directory:
+~/VideCoding/Projects/MindSparQ-Mountain-Racing
+
+## PHASE 0 — INSPECTION FIRST
+
+Before changing any files:
+
+1. Inspect the existing project directory.
+2. Check Node.js and npm versions.
+3. Check available RAM and disk space.
+4. Inspect the original repository README.
+5. Inspect package.json.
+6. Identify the rendering architecture.
+7. Identify vehicle physics modules.
+8. Identify terrain generation modules.
+9. Identify audio and AI modules.
+10. Inspect license files, asset licenses and third-party dependencies.
+11. Identify existing automated tests.
+
+## PROJECT PRESERVATION
+
+Do not delete existing files.
+Do not overwrite original source files without reviewing them.
+Do not replace functioning systems with mock implementations.
+Do not install unnecessary development software.
+Do not install Docker, Android Studio or local AI models.
+
+## DELIVERABLE
+
+Produce:
+- Repository audit.
+- Architecture diagram.
+- Dependency audit.
+- Asset license report.
+- Performance risk report.
+- Development plan.
+- Safe implementation strategy.
+
+After inspection, propose the smallest changes needed to establish the MindSparQ project.
+
+Wait for approval before destructive changes, dependency upgrades or large-scale refactoring.
+
+### Prompt 3 — Antigravity: Build the game foundation
+
+# PHASE 1 — GAME FOUNDATION
+
+Implement the MindSparQ Mountain Racing foundation using the approved project architecture.
+
+Requirements:
+
+1. Create the game application shell.
+2. Initialize the Three.js WebGL 2 renderer.
+3. Create the main game scene.
+4. Implement perspective camera.
+5. Implement lighting and sky.
+6. Create a loading screen.
+7. Create the main menu.
+8. Create a basic playable vehicle.
+9. Create a simple test road.
+10. Implement the game animation loop.
+11. Implement keyboard controls.
+12. Implement fullscreen.
+13. Implement pause and resume.
+14. Implement FPS monitoring.
+15. Add error handling for missing WebGL support.
+
+DESIGN:
+
+Premium motorsport aesthetic.
+Dark translucent interface.
+Professional typography.
+Realistic vehicle presentation.
+Responsive desktop interface.
+
+PERFORMANCE:
+
+Target stable 30 FPS on modest integrated graphics.
+Avoid unnecessarily large textures and geometry.
+Use proper resource disposal.
+
+TESTING:
+
+Verify:
+- Application starts.
+- WebGL renderer works.
+- Vehicle appears.
+- Vehicle moves.
+- Camera follows.
+- Pause works.
+- No critical console errors.
+- Production build succeeds.
+
+Do not implement fake features.
+Do not move to the next phase until the current phase is tested.
+
+Report all modified files and test results.
+
+### Prompt 4 — Vehicle physics
+
+# PHASE 2 — REALISTIC VEHICLE PHYSICS
+
+Implement a modular vehicle physics system.
+
+Features:
+
+1. Engine torque curve.
+2. RPM calculation.
+3. Transmission and gear ratios.
+4. Automatic transmission.
+5. Manual transmission.
+6. Differential behavior.
+7. Steering angle.
+8. Wheel rotation.
+9. Raycast-based wheel-ground interaction.
+10. Tire grip.
+11. Lateral friction.
+12. Longitudinal friction.
+13. Weight transfer.
+14. Braking force.
+15. Handbrake.
+16. Suspension.
+17. Vehicle rollover response.
+18. Collision response.
+19. Reverse gear.
+20. Vehicle recovery.
+
+Use a fixed physics timestep and independent render interpolation.
+
+Every car must have configurable:
+- Mass.
+- Engine torque.
+- Maximum RPM.
+- Gear ratios.
+- Wheelbase.
+- Steering limits.
+- Suspension stiffness.
+- Tire grip.
+- Brake strength.
+
+Implement three original vehicle configurations.
+
+Do not make the car behave like a floating box or an arcade object.
+
+Add debug visualization for wheel contact points, steering and velocity.
+
+Test acceleration, braking, steering, collision and stability.
+
+Provide measured test results and known limitations.
+
+### Prompt 5 — World and route generation
+
+# PHASE 3 — CONTINUOUS 24 KM MOUNTAIN WORLD
+
+Implement a continuous mountain route divided into six connected regions.
+
+Route:
+0–4 km: Alpine Lake
+4–8 km: Forest Valley
+8–12 km: Riverside Village
+12–16 km: Mountain Tunnel
+16–20 km: Eagle Mountain
+20–24 km: Sunset Coast
+
+Requirements:
+
+- Spline-based road generation.
+- Road mesh generation.
+- Terrain mesh generation.
+- Road shoulders.
+- Lane markings.
+- Guardrails.
+- Road signs.
+- Roadside vegetation.
+- Bridges.
+- Tunnels.
+- Village buildings.
+- Mountains and cliffs.
+- Water surfaces.
+- Distance markers.
+- Route mini-map.
+
+Use streaming chunks for the continuous world.
+
+Load nearby scenery and unload distant scenery safely.
+
+Road chunks must connect without visible gaps, jumps or mismatched elevation.
+
+Create a route verification test.
+
+The complete route must be driveable from start to finish without stage resets or artificial loading stops.
+
+Optimize geometry and draw calls for integrated GPUs.
+
+### Prompt 6 — Full gameplay
+
+# PHASE 4 — COMPLETE RACING GAMEPLAY
+
+Implement the three game modes.
+
+FREE DRIVE:
+- Full-route exploration.
+- Traffic.
+- Cruise control.
+- Repair and recovery.
+- Vehicle switching.
+- Photo mode.
+
+TIME TRIAL:
+- Route selection.
+- Six timing sectors.
+- Best time.
+- Ghost recording.
+- Ghost playback.
+- Penalty system.
+
+ROAD RACE:
+- Six-car starting grid.
+- Five AI opponents.
+- Racing line.
+- Braking points.
+- Overtaking.
+- Collision avoidance.
+- Position tracking.
+- Finish line.
+- Race results.
+
+AI requirements:
+- AI must follow the road.
+- AI must brake before corners.
+- AI must adjust speed.
+- AI must avoid obstacles.
+- AI must overtake when safe.
+- AI must recover when stuck.
+
+Create a configurable difficulty system.
+
+All game modes must use the same vehicle simulation.
+
+Test all three modes independently.
+
+### Prompt 7 — Realism and finishing
+
+# PHASE 5 — PREMIUM REALISM AND FINALIZATION
+
+Implement the advanced game systems.
+
+VEHICLES:
+- Cockpit interiors.
+- Working steering wheel.
+- Dashboard instruments.
+- Headlights.
+- Brake lights.
+- Paint customization.
+- Wheel customization.
+- Collision damage.
+- Glass damage.
+- Tire damage.
+
+ENVIRONMENT:
+- Dynamic weather.
+- Rain.
+- Wet asphalt.
+- Reflections.
+- Fog.
+- Daylight transitions.
+- Night lighting.
+- Tunnel lighting.
+
+AUDIO:
+- Engine sound synthesis.
+- RPM-dependent sound.
+- Gear shifting.
+- Tire friction.
+- Collision sounds.
+- Ambient wind.
+- Rain.
+- Environment sounds.
+
+CAMERAS:
+- Chase.
+- Wide chase.
+- Hood.
+- Bumper.
+- Cockpit.
+- Passenger.
+- Photo mode.
+
+HUD:
+- Speedometer.
+- RPM.
+- Gear.
+- Mini-map.
+- Race timer.
+- Position.
+- ABS/TCS.
+- Damage warning.
+
+PLATFORM:
+- Keyboard.
+- Gamepad.
+- Mobile touch.
+- Fullscreen.
+
+Add graphics presets and adaptive resolution.
+
+Complete:
+- Functional testing.
+- Performance testing.
+- Route verification.
+- Automated tests.
+- Production build.
+- Deployment documentation.
+
+Do not declare the game finished until all implemented features have been tested.
+
+### 14\. First terminal setup
+
+Your preferred Ubuntu development environment is suitable for this project. You don't need Android Studio, Docker or a local AI model.
+
+I recommend keeping the game separate from your other MindSparQ projects.
+
+Run this in your terminal:
+
+```bash
+mkdir -p ~/VideCoding/Projects/MindSparQ-Mountain-Racing
+
+cd ~/VideCoding/Projects
+
+git clone https://github.com/Leonxlnx/Strada.git \
+  MindSparQ-Mountain-Racing
+
+cd MindSparQ-Mountain-Racing
+
+echo "========== NODE =========="
+node --version
+npm --version
+
+echo "========== PROJECT =========="
+cat package.json
+
+echo "========== LICENSE =========="
+ls -la *LICENSE*
+
+echo "========== DISK =========="
+df -h .
+
+echo "========== MEMORY =========="
+free -h
+```
+
+This clones the public original repository as a starting point. It does not yet rename or modify the game.
+
+The original README specifies Node.js 22.22 or a compatible recent release and uses `npm ci` for dependency installation. GitHub
+
+Important: Don't immediately run a mass refactoring prompt. First confirm the repository builds and runs unchanged. Then create a Git branch for the MindSparQ adaptations.
+
+### 15\. Final quality checklist
+
+Development acceptance tracker
+
+0/21 complete
+
+Original source successfully inspected and licensed assets verified
+
+Game launches without critical errors
+
+Main menu and loading screen work
+
+Vehicle accelerates, brakes and steers
+
+Wheel rotation and suspension work
+
+Road and terrain generation work
+
+All six stages connect seamlessly
+
+24 km route is driveable
+
+Three vehicles have different handling
+
+Five AI competitors work
+
+Free Drive works
+
+Time Trial and ghost recording work
+
+Road Race and results work
+
+Cockpit and chase cameras work
+
+HUD and mini-map work
+
+Weather and lighting work
+
+Collision and repair work
+
+Engine and environmental audio work
+
+Gamepad and touch controls work
+
+Graphics settings and adaptive resolution work
+
+Production build and deployment work
+
+Reset checklist
+
+### 16\. My final recommendation
+
+There are two possible development strategies:
+
+Recommended
+
+Strategy A — Adapt the original MIT project
+
+* Start with the original working game.
+
+* Understand the existing modules.
+
+* Preserve working physics and rendering.
+
+* Introduce MindSparQ branding.
+
+* Customize cars and environments.
+
+* Add improvements and new features.
+
+Advantages: Faster progress, less duplicated work, lower development risk.
+
+Strategy B — Build everything from scratch
+
+* New Three.js project.
+
+* New vehicle physics.
+
+* New terrain generator.
+
+* New rendering pipeline.
+
+* New game modes and UI.
+
+Advantages: Full architectural freedom.
+
+Disadvantages: Much more development, testing and asset creation.
+
+I recommend Strategy A, especially considering your laptop's available computing resources and your intention to use AI coding agents.
+
+One additional point: the original source repository is a far more valuable development resource than the reference website alone. It allows Antigravity to inspect real implementation patterns instead of guessing how the game was constructed.
+
+### What I suggest we do next
+
+Start with Phase 0: inspect the original GitHub repository on your Ubuntu machine, verify the build and licenses, and prepare the MindSparQ development branch. Once that is established, we can implement the game in controlled phases without destroying working code.
+
+12
+
+12
+
+12
