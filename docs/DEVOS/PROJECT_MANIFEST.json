@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "organization": "MindSparQ-EcoSystem",
+  "repository": "MindSparQ-Racing-Car",
+  "visibility": "PUBLIC",
+  "description": "3D open-road mountain racing simulator featuring a continuous 24 km 6-stage alpine-to-coast route, three original sports cars, fixed-timestep physics, AI rivals, time trial ghosts, dynamic weather, garage customization, and synthesized engine audio.",
+  "primary_language": "Kotlin",
+  "default_branch": "main",
+  "topics": [
+    "android",
+    "games",
+    "kotlin",
+    "simulation"
+  ],
+  "status": "Initial integration; project audit pending",
+  "preserve_existing_architecture": true,
+  "audit_before_modification": true,
+  "no_secrets_in_git": true,
+  "production_deployment_requires_approval": true
+}
